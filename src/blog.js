@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
-import { Header } from './components/header/header';
+import { Header, Footer } from './components';
 import styled from 'styled-components';
 
 const Content = styled.div`
@@ -20,8 +20,6 @@ const AppColumn = styled.div`
 	margin: 0 auto;
 	background-color: #fff;
 `;
-
-const Footer = () => <div>Футер</div>;
 
 export const Blog = () => {
 	return (
