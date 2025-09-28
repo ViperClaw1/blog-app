@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import { Header } from './components/header/header';
 import styled from 'styled-components';
 
 const Content = styled.div`
@@ -10,15 +11,24 @@ const H2 = styled.h2`
 	text-align: center;
 `;
 
-const Header = () => <div>Хэдер</div>;
+const AppColumn = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 1000px;
+	min-height: 100%;
+	margin: 0 auto;
+	background-color: #fff;
+`;
+
 const Footer = () => <div>Футер</div>;
 
 export const Blog = () => {
 	return (
-		<>
+		<AppColumn>
 			<Header />
 			<Content>
-				<i className="fa fa-camera-retro"></i>
+				<i className="fa fa-cog fa-spin fa-3x fa-fw"></i>
 				<H2>Какой-то контент</H2>
 				<Routes>
 					<Route path="/" element={<div>Главная страница</div>} />
@@ -31,6 +41,6 @@ export const Blog = () => {
 				</Routes>
 			</Content>
 			<Footer />
-		</>
+		</AppColumn>
 	);
 };
