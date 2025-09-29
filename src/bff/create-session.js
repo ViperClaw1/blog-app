@@ -1,7 +1,7 @@
 import { removeComment } from './session-methods/remove-comment';
 import { ROLE } from '../constants/role';
 
-export const createSessio = (roleId) => {
+export const addSession = (roleId) => {
 	const session = {
 		logout() {
 			Object.keys(session).forEach((key) => {

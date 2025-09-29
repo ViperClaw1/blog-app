@@ -2,7 +2,7 @@
   "users": [
     {
       "id": "001",
-      "login": "John Snow",
+      "login": "johnsnow",
       "password": "qwerty123",
       "registered_at001": "2025-09-30",
       "role_id": 0
