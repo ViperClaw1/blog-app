@@ -13,7 +13,7 @@ export const userReducer = (state = initialUserState, action) => {
 		case ACTION_TYPE.SET_USER: {
 			return {
 				...state,
-				...action.paylod,
+				...action.payload,
 			};
 		}
 		case ACTION_TYPE.LOGOUT:

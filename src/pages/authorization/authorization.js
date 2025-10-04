@@ -1,13 +1,15 @@
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector, useStore } from 'react-redux';
 import * as yup from 'yup';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../bff/server';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Input, Button, H2 } from '../../components';
 import { setUser } from '../../actions';
 import styled from 'styled-components';
+import { ROLE } from '../../constants/role';
+import { selectUserRole } from '../../selectors';
 
 const authFormSchema = yup.object().shape({
 	login: yup
@@ -30,6 +32,7 @@ const authFormSchema = yup.object().shape({
 const AuthorizationContainer = ({ className }) => {
 	const {
 		register,
+		reset,
 		handleSubmit,
 		formState: { errors },
 	} = useForm({
@@ -43,6 +46,23 @@ const AuthorizationContainer = ({ className }) => {
 	const [serverError, setServerError] = useState(null);
 
 	const dispatch = useDispatch();
+	const store = useStore();
+	const roleId = useSelector(selectUserRole);
+
+	useEffect(() => {
+		let currentWasLogout = store.getState().app.wasLogout;
+
+		const unsubscribe = store.subscribe(() => {
+			let prevWasLogout = currentWasLogout;
+			currentWasLogout = store.getState().app.wasLogout;
+
+			if (currentWasLogout !== prevWasLogout) {
+				reset();
+			}
+		});
+
+		return unsubscribe;
+	}, [reset, store]);
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, response }) => {
@@ -58,7 +78,6 @@ const AuthorizationContainer = ({ className }) => {
 	};
 
 	const formError = errors?.login?.message || errors?.password?.message;
-
 	const errorMessage = formError || serverError;
 
 	const StyledLink = styled(Link)`
@@ -75,6 +94,10 @@ const AuthorizationContainer = ({ className }) => {
 		padding: 10px;
 		margin: 10px 0;
 	`;
+
+	if (roleId !== ROLE.GUEST) {
+		return <Navigate to="/" />;
+	}
 
 	return (
 		<div className={className}>

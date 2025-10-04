@@ -13,12 +13,25 @@ import { logout } from '../../../../actions/logout';
 const RightAligned = styled.div`
 	display: flex;
 	justify-content: flex-end;
+	align-items: centered;
 `;
 
-const StyledIcon = styled.div`
+const StyledBackIcon = styled.div`
 	&:hover {
 		cursor: pointer;
 	}
+`;
+
+const StyledLogoutIcon = styled.div`
+	margin: 0 0 0 0;
+	&:hover {
+		cursor: pointer;
+	}
+`;
+
+const UserName = styled.div`
+	font-size: 18px;
+	font-weight: bold;
 `;
 
 const ControlPanelContainer = ({ className }) => {
@@ -31,23 +44,23 @@ const ControlPanelContainer = ({ className }) => {
 	return (
 		<div className={className}>
 			<RightAligned>
-				<Button>
-					{roleId === ROLE.GUEST ? (
+				{roleId === ROLE.GUEST ? (
+					<Button>
 						<Link to="/login">Войти</Link>
-					) : (
-						<>
-							<div>{login}</div>
-							<StyledIcon onClick={() => dispatch(logout(session))}>
-								<Icon iconCode="fa-sign-out" margin="10px 20px 0 0" />
-							</StyledIcon>
-						</>
-					)}
-				</Button>
+					</Button>
+				) : (
+					<>
+						<UserName>{login}</UserName>
+						<StyledLogoutIcon onClick={() => dispatch(logout(session))}>
+							<Icon iconCode="fa-sign-out" margin="0 0 0 10px" />
+						</StyledLogoutIcon>
+					</>
+				)}
 			</RightAligned>
 			<RightAligned>
-				<StyledIcon onClick={() => navigate(-1)}>
+				<StyledBackIcon onClick={() => navigate(-1)}>
 					<Icon iconCode="fa-backward" margin="10px 20px 0 0" />
-				</StyledIcon>
+				</StyledBackIcon>
 				<Link to="/post">
 					<Icon iconCode="fa-file-text-o" margin="10px 20px 0 0" />
 				</Link>
