@@ -1,15 +1,23 @@
 import { useForm } from 'react-hook-form';
-import { useDispatch, useSelector, useStore } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import * as yup from 'yup';
 import { Link, Navigate } from 'react-router-dom';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../bff/server';
-import { useEffect, useState } from 'react';
-import { Input, Button, H2 } from '../../components';
+import { useState } from 'react';
+import { Input, Button, H2, AuthFormError } from '../../components';
 import { setUser } from '../../actions';
 import styled from 'styled-components';
 import { ROLE } from '../../constants/role';
 import { selectUserRole } from '../../selectors';
+import { useResetForm } from '../../hooks/use-reset-from';
+
+const StyledLink = styled(Link)`
+	color: #000;
+	text-decoration: underline;
+	margin: 20px 0;
+	font-size: 18px;
+`;
 
 const authFormSchema = yup.object().shape({
 	login: yup
@@ -46,23 +54,9 @@ const AuthorizationContainer = ({ className }) => {
 	const [serverError, setServerError] = useState(null);
 
 	const dispatch = useDispatch();
-	const store = useStore();
 	const roleId = useSelector(selectUserRole);
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		const unsubscribe = store.subscribe(() => {
-			let prevWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (currentWasLogout !== prevWasLogout) {
-				reset();
-			}
-		});
-
-		return unsubscribe;
-	}, [reset, store]);
+	useResetForm(reset);
 
 	const onSubmit = ({ login, password }) => {
 		server.authorize(login, password).then(({ error, response }) => {
@@ -71,29 +65,12 @@ const AuthorizationContainer = ({ className }) => {
 				return;
 			}
 
-			console.log(setUser(response));
-
 			dispatch(setUser(response));
 		});
 	};
 
 	const formError = errors?.login?.message || errors?.password?.message;
 	const errorMessage = formError || serverError;
-
-	const StyledLink = styled(Link)`
-		color: #000;
-		text-decoration: underline;
-		margin: 20px 0;
-		font-size: 18px;
-	`;
-
-	const ErrorMessage = styled.div`
-		width: 100%;
-		background-color: #fcadad;
-		font-size: 18px;
-		padding: 10px;
-		margin: 10px 0;
-	`;
 
 	if (roleId !== ROLE.GUEST) {
 		return <Navigate to="/" />;
@@ -120,8 +97,8 @@ const AuthorizationContainer = ({ className }) => {
 				<Button type="submit" disabled={!!formError}>
 					Авторизоваться
 				</Button>
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<StyledLink to="/register">Регистрация</StyledLink>
-				{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
 			</form>
 		</div>
 	);
