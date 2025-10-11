@@ -16,12 +16,6 @@ const RightAligned = styled.div`
 	align-items: centered;
 `;
 
-const StyledBackIcon = styled.div`
-	&:hover {
-		cursor: pointer;
-	}
-`;
-
 const StyledLogoutIcon = styled.div`
 	margin: 0 0 0 0;
 	&:hover {
@@ -58,9 +52,11 @@ const ControlPanelContainer = ({ className }) => {
 				)}
 			</RightAligned>
 			<RightAligned>
-				<StyledBackIcon onClick={() => navigate(-1)}>
-					<Icon iconCode="fa-backward" margin="10px 20px 0 0" />
-				</StyledBackIcon>
+				<Icon
+					iconCode="fa-backward"
+					margin="10px 20px 0 0"
+					onClick={() => navigate(-1)}
+				/>
 				<Link to="/post">
 					<Icon iconCode="fa-file-text-o" margin="10px 20px 0 0" />
 				</Link>

@@ -4,46 +4,39 @@
       "id": "001",
       "login": "johnsnow",
       "password": "qwerty123",
-      "registered_at001": "2025-09-30",
+      "registered_at": "2025-09-30",
       "role_id": 0
     },
     {
       "id": "458e",
       "login": "johndoe",
       "password": "123456",
-      "registered_id": "2063-07-06 18:52",
-      "role_id": 2
+      "registered_at": "2063-07-06 18:52",
+      "role_id": 1
     },
     {
       "id": "1e37",
       "login": "viperclaw",
       "password": "qwerty123",
-      "registered_id": "2056-04-05 12:23",
-      "role_id": 2
-    },
-    {
-      "id": "3a54",
-      "login": "mrpooper",
-      "password": "qwerty123",
-      "registered_id": "2042-09-14 10:55",
+      "registered_at": "2056-04-05 12:23",
       "role_id": 2
     }
   ],
   "roles": [
     {
-      "id": "0",
+      "id": 0,
       "name": "Администратор"
     },
     {
-      "id": "1",
+      "id": 1,
       "name": "Модератор"
     },
     {
-      "id": "2",
+      "id": 2,
       "name": "Читатель"
     },
     {
-      "id": "3",
+      "id": 3,
       "name": "Гость"
     }
   ],
