@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { H2, Content } from '../../components';
 import { UserRow } from './components/user-row/user-row';
 import { TableRow } from './components/table-row/table-row';
-import { useServerRequest } from '../../hooks/use-server';
+import { useServerRequest } from '../../hooks/use-server-request';
 import { useEffect, useState } from 'react';
 import { ROLE } from '../../constants';
 

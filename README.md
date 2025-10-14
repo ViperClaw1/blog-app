@@ -16,7 +16,7 @@
 - users: id / login / password / registered_at / role_id
 - roles: id / name
 - posts: id / title / image_url / content / published_at
-- comments: id / author_id / post_id / content
+- comments: id / author_id / post_id / content / published_at
 
 Схема состояния на BFF:
 
@@ -26,5 +26,5 @@
 
 - user: id / login / roleId
 - posts: array of posts: id / title / imageUrl / publishedAt / commentsCount
-- post: id / title / imageUrl / content / publishedAt / array of comments: id / author / content / publishedAt
+- post: id / title / imageUrl / content / publishedAt / comments / array of comments: id / author / content / publishedAt
 - users: array of user: id / login / registeredAt / role
