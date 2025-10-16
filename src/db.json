@@ -126,26 +126,34 @@
       "post_id": "001",
       "published_at": "2057-02-22 15:32",
       "content": "Мой второй комментарий..."
-    },
-    {
-      "id": "ef8d",
-      "author_id": "001",
-      "post_id": "001",
-      "published_at": "2040-06-05 11:28",
-      "content": "Новый комментарий"
-    },
-    {
-      "id": "eb8b",
-      "author_id": "001",
-      "post_id": "001",
-      "published_at": "2041-09-04 22:10",
-      "content": "lorem ipsum"
     }
   ],
   "sessions": [
     {
       "id": "bacd",
       "hash": "0.84427515590928658983926879955106414854526519775391",
+      "user": {
+        "id": "001",
+        "login": "johnsnow",
+        "password": "qwerty123",
+        "registeredAt": "2025-09-30",
+        "roleId": 0
+      }
+    },
+    {
+      "id": "5020",
+      "hash": "0.33918935368683611475404404700384475290775299072266",
+      "user": {
+        "id": "001",
+        "login": "johnsnow",
+        "password": "qwerty123",
+        "registeredAt": "2025-09-30",
+        "roleId": 0
+      }
+    },
+    {
+      "id": "004f",
+      "hash": "0.07450030145441977058595739435986615717411041259766",
       "user": {
         "id": "001",
         "login": "johnsnow",
