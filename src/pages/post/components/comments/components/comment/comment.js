@@ -29,6 +29,7 @@ const CommentContainer = ({ className, postId, id, author, content, publishedAt 
 						<Icon
 							iconCode="fa-user-circle-o"
 							size="18px"
+							inactive={true}
 							onClick={() => {}}
 						></Icon>
 						{author}
@@ -38,6 +39,7 @@ const CommentContainer = ({ className, postId, id, author, content, publishedAt 
 							iconCode="fa-calendar-o"
 							size="18px"
 							margin="0 10px 5px 0"
+							inactive={true}
 							onClick={() => {}}
 						></Icon>
 						{publishedAt}

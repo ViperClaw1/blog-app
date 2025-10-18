@@ -1,6 +1,5 @@
 import { ROLE } from '../../constants';
-import { getComments, getPost } from '../api';
-import { deleteComment } from '../api/delete-comment';
+import { getComments, getPost, deleteComment } from '../api';
 import { sessions } from '../sessions';
 
 export const removePostComment = async (hash, postId, id) => {
