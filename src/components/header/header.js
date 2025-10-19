@@ -13,7 +13,7 @@ const HeaderContainer = ({ className }) => (
 			<br />
 			Написание кода
 			<br />
-			азбор ошибок
+			разбор ошибок
 		</Description>
 		<ControlPanel />
 	</header>
