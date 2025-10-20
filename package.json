@@ -10,7 +10,6 @@
     "@testing-library/user-event": "^13.5.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
-    "json-server": "^1.0.0-beta.3",
     "prettier": "^3.6.2",
     "prop-types": "^15.8.1",
     "react": "^19.1.1",
@@ -51,7 +50,6 @@
   },
   "description": "Области хранения данных:",
   "main": "index.js",
-  "devDependencies": {},
   "keywords": [],
   "author": "",
   "license": "ISC"

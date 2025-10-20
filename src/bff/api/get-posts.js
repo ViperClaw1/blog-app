@@ -1,9 +1,13 @@
 import { transformPost } from '../transformers';
 
-export const getPosts = (page, limit) =>
-	fetch(`http://localhost:3005/posts?_page=${page}&_per_page=${limit}`)
-		.then((loadedPosts) => loadedPosts.json())
-		.then((loadedPosts) => ({
-			posts: loadedPosts && loadedPosts.data.map(transformPost),
-			pagesCount: loadedPosts.pages,
+export const getPosts = (searchTerm, page, limit) =>
+	fetch(
+		`http://localhost:3005/posts?title_like=${searchTerm}&_page=${page}&_limit=${limit}`,
+	)
+		.then((loadedPosts) =>
+			Promise.all([loadedPosts.json(), loadedPosts.headers.get('Link')]),
+		)
+		.then(([loadedPosts, links]) => ({
+			posts: loadedPosts && loadedPosts.map(transformPost),
+			links,
 		}));

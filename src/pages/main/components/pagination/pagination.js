@@ -26,6 +26,10 @@ export const Pagination = styled(PaginationContainer)`
 	justify-content: center;
 	margin: 0 0 20px;
 	padding: 0 35px;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 10px;
 
 	& button {
 		margin: 0 5px;

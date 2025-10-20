@@ -7,8 +7,9 @@ import { useDispatch } from 'react-redux';
 import { setUser } from './actions';
 
 const Page = styled.div`
+	min-height: 100vh;
 	padding: 120px 0 20px;
-	text-align: center;
+	position: relative;
 `;
 
 const AppColumn = styled.div`

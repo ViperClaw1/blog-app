@@ -23,6 +23,7 @@ export const Header = styled(HeaderContainer)`
 	display: flex;
 	justify-content: space-between;
 	position: fixed;
+	z-index: 50;
 	top: 0;
 	width: 1000px;
 	height: 120px;

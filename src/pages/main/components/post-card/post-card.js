@@ -79,6 +79,7 @@ export const PostCard = styled(PostCardContainer)`
 	& .comments-count {
 		display: flex;
 		align-items: center;
+		line-height: 0;
 	}
 
 	& .post-card-info {
