@@ -10,7 +10,7 @@
     {
       "id": "458e",
       "login": "johndoe",
-      "password": "123456",
+      "password": "qwerty123",
       "registered_at": "2063-07-06 18:52",
       "role_id": 1
     },
@@ -144,70 +144,15 @@
   ],
   "sessions": [
     {
-      "id": "bacd",
-      "hash": "0.84427515590928658983926879955106414854526519775391",
+      "hash": "0.71351307288199794509608864245819859206676483154297",
       "user": {
         "id": "001",
         "login": "johnsnow",
         "password": "qwerty123",
         "registeredAt": "2025-09-30",
         "roleId": 0
-      }
-    },
-    {
-      "id": "5020",
-      "hash": "0.33918935368683611475404404700384475290775299072266",
-      "user": {
-        "id": "001",
-        "login": "johnsnow",
-        "password": "qwerty123",
-        "registeredAt": "2025-09-30",
-        "roleId": 0
-      }
-    },
-    {
-      "id": "004f",
-      "hash": "0.07450030145441977058595739435986615717411041259766",
-      "user": {
-        "id": "001",
-        "login": "johnsnow",
-        "password": "qwerty123",
-        "registeredAt": "2025-09-30",
-        "roleId": 0
-      }
-    },
-    {
-      "id": "a49b",
-      "hash": "0.18049635087116910892035548386047594249248504638672",
-      "user": {
-        "id": "001",
-        "login": "johnsnow",
-        "password": "qwerty123",
-        "registeredAt": "2025-09-30",
-        "roleId": 0
-      }
-    },
-    {
-      "id": "5361",
-      "hash": "0.51285705387802860144574879086576402187347412109375",
-      "user": {
-        "id": "001",
-        "login": "johnsnow",
-        "password": "qwerty123",
-        "registeredAt": "2025-09-30",
-        "roleId": 0
-      }
-    },
-    {
-      "id": "9428",
-      "hash": "0.95019484625116046316861684317700564861297607421875",
-      "user": {
-        "id": "001",
-        "login": "johnsnow",
-        "password": "qwerty123",
-        "registeredAt": "2025-09-30",
-        "roleId": 0
-      }
+      },
+      "id": 1
     }
   ]
 }
