@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 const InputContainer = forwardRef(({ className, width, ...props }, ref) => {
@@ -13,3 +14,7 @@ export const Input = styled(InputContainer)`
 	margin: 0 0 10px 0;
 	border: 1px solid #ccc;
 `;
+
+Input.propTypes = {
+	width: PropTypes.string,
+};

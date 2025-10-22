@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Icon, Input } from '../../../../components';
 import styled from 'styled-components';
 
@@ -34,3 +35,8 @@ export const Search = styled(SearchContainer)`
 		top: 5px;
 	}
 `;
+
+Search.propTypes = {
+	searchTerm: PropTypes.string.isRequired,
+	onChange: PropTypes.func.isRequired,
+};
