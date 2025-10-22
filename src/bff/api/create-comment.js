@@ -4,7 +4,7 @@ export const createComment = async (userId, postId, content) => {
 	return fetch('http://localhost:3005/comments', {
 		method: 'POST',
 		headers: {
-			'Content-Type': 'application/json;charset=utf8',
+			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
 			author_id: userId,

@@ -140,6 +140,13 @@
       "post_id": "002",
       "published_at": "2061-11-01 16:18",
       "content": "Третий комментарий"
+    },
+    {
+      "author_id": "001",
+      "post_id": "002",
+      "published_at": "2063-04-09 10:44",
+      "content": "lorem ipsum",
+      "id": "6BboQ_F"
     }
   ],
   "sessions": [
@@ -153,6 +160,17 @@
         "roleId": 0
       },
       "id": 1
+    },
+    {
+      "hash": "0.90883063807844655102030628768261522054672241210938",
+      "user": {
+        "id": "1e37",
+        "login": "viperclaw",
+        "password": "qwerty123",
+        "registeredAt": "2056-04-05 12:23",
+        "roleId": 2
+      },
+      "id": 2
     }
   ]
 }

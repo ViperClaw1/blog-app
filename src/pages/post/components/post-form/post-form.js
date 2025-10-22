@@ -58,7 +58,12 @@ const PostFormContainer = ({
 				publishedAt={publishedAt}
 				margin="20px 0"
 				editButton={
-					<Icon iconCode="fa-floppy-o" size="21px" onClick={onSave}></Icon>
+					<Icon
+						iconCode="fa-floppy-o"
+						size="21px"
+						margin="0 5px 0 0"
+						onClick={onSave}
+					></Icon>
 				}
 			/>
 			<div

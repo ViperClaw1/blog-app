@@ -9,6 +9,7 @@ import {
 } from '../../../../selectors';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../../../actions/logout';
+import { checkAccess } from '../../../../utils';
 
 const RightAligned = styled.div`
 	display: flex;
@@ -40,6 +41,8 @@ const ControlPanelContainer = ({ className }) => {
 		sessionStorage.removeItem('userData');
 	};
 
+	const isAdmin = checkAccess([ROLE.ADMIN], roleId);
+
 	return (
 		<div className={className}>
 			<RightAligned>
@@ -59,15 +62,19 @@ const ControlPanelContainer = ({ className }) => {
 			<RightAligned>
 				<Icon
 					iconCode="fa-backward"
-					margin="10px 20px 0 0"
+					margin="10px 0 0 0"
 					onClick={() => navigate(-1)}
 				/>
-				<Link to="/post">
-					<Icon iconCode="fa-file-text-o" margin="10px 20px 0 0" />
-				</Link>
-				<Link to="/users">
-					<Icon iconCode="fa-users" margin="10px 0 0 0" />
-				</Link>
+				{isAdmin && (
+					<>
+						<Link to="/post">
+							<Icon iconCode="fa-file-text-o" margin="10px 0 0 20px" />
+						</Link>
+						<Link to="/users">
+							<Icon iconCode="fa-users" margin="10px 0 0 20px" />
+						</Link>
+					</>
+				)}
 			</RightAligned>
 		</div>
 	);

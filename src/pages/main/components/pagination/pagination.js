@@ -41,5 +41,6 @@ export const Pagination = styled(PaginationContainer)`
 		border: 1px solid #ccc;
 		font-size: 18px;
 		font-weight: 500;
+		margin: 0 5px;
 	}
 `;

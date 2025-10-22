@@ -4,7 +4,7 @@ export const createPost = async ({ title, imageUrl, content }) => {
 	return fetch('http://localhost:3005/posts', {
 		method: 'POST',
 		headers: {
-			'Content-Type': 'application/json;charset=utf8',
+			'Content-Type': 'application/json',
 		},
 		body: JSON.stringify({
 			title,

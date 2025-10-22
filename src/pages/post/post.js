@@ -6,8 +6,8 @@ import { useMatch, useParams } from 'react-router-dom';
 import { loadPostAsync, RESET_POST_DATA } from '../../actions';
 import { selectPost } from '../../selectors';
 import { Error, Content } from '../../components';
-import styled from 'styled-components';
 import { ROLE } from '../../constants';
+import styled from 'styled-components';
 
 const PostContainer = ({ className }) => {
 	const [error, setError] = useState(null);
@@ -57,6 +57,6 @@ const PostContainer = ({ className }) => {
 };
 
 export const Post = styled(PostContainer)`
-	padding: 40px 80px;
+	padding: 0 80px;
 	margin: 40px 0;
 `;

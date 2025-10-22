@@ -1,6 +1,7 @@
 import { ROLE } from '../../constants';
-import { getComments, getPost, deleteComment } from '../api';
+import { getPost, deleteComment } from '../api';
 import { sessions } from '../sessions';
+import { bindCommentToAuthor } from '../utils';
 
 export const removePostComment = async (hash, postId, id) => {
 	const accessRoles = [ROLE.ADMIN, ROLE.MODERATOR];
@@ -16,13 +17,14 @@ export const removePostComment = async (hash, postId, id) => {
 
 	await deleteComment(id);
 	const post = await getPost(postId);
-	const comments = await getComments(postId);
+
+	const commentWithAuthor = await bindCommentToAuthor(postId);
 
 	return {
 		error: null,
 		response: {
 			...post,
-			comments,
+			comments: commentWithAuthor,
 		},
 	};
 };

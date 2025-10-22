@@ -5,7 +5,7 @@ import styled from 'styled-components';
 
 const PostContentContainer = ({
 	className,
-	post: { id, title, imageUrl, content, publishedAt, comments },
+	post: { id, title, imageUrl, content, publishedAt },
 }) => {
 	const navigate = useNavigate();
 
